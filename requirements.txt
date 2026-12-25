@@ -1,0 +1,13 @@
+pydantic>=2.7
+litellm
+pymupdf
+python-docx
+openpyxl
+pandas
+pillow
+rapidfuzz
+requests
+pyyaml
+python-dotenv
+streamlit
+pytest

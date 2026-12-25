@@ -1,0 +1,17 @@
+# SRS: SmartPay Mobile Wallet — Instant Transfer & eKYC (Android / iOS v1.0)
+
+1. Overview
+The SmartPay Mobile App (Android & iOS) allows registered users to perform instant VND wallet transfers and verify identity via eKYC.
+
+2. Functional Flow — Instant Wallet Transfer (Mobile UI + Backend API)
+Step 1: On the Transfer screen, user enters Recipient Phone Number (must be exactly 10 numeric digits starting with '0') and Transfer Amount in VND, then taps "Confirm Transfer".
+Step 2: Client validates Recipient Phone Number immediately on blur/submit; if invalid, display inline error "Invalid phone number format".
+Step 3: System verifies amount bounds: minimum 10,000 VND and maximum 20,000,000 VND per transaction. If out of range, return error code ERR_INVALID_AMOUNT.
+Step 4: For transfers >= 100,000 VND, user must enter a 6-digit numeric OTP sent via SMS (valid for 120 seconds; 3 consecutive wrong attempts cancel the transaction and lock transfers for 15 minutes).
+
+3. Hardware / Biometric Flow — eKYC Identity Verification
+Step 1: User opens the eKYC screen and aligns the chip-based citizen ID card (CCCD) in front of the device's rear camera and taps NFC scan.
+Step 2: User completes a real-time 3D facial liveness scan within 5 seconds under adequate lighting. Upon matching, wallet KYC status updates to VERIFIED.
+
+4. Under-specified Mobile Edge Case (Requires Clarification — Do NOT Guess)
+Note: If the mobile device loses network connectivity right after the user taps "Confirm Transfer", the app must handle the disconnection safely. (Exact retry popup, offline banner text, and idempotency status are NOT yet specified in this draft.)

@@ -1,0 +1,37 @@
+project_id: test-app-01
+name: test App 01
+description: ''
+app_type: Mobile App
+mobile_context:
+  target_platform: Chưa rõ
+  app_tech: Chưa rõ
+  has_test_ids: Chưa rõ
+  has_staging_mocks: Chưa rõ
+  notes: ''
+generation_settings:
+  depth_mode: DEEP_ISTQB
+  batch_size: 3
+srs_files:
+- srs/sp198-themepack-SRS-v11.md
+system_design_files:
+- system-design/sp198-themepack-sdd-v8.md
+figma:
+  urls:
+  - https://www.figma.com/design/h8Lhuzr8xVY5itYDjdh4Hc/SP198---Theme-Pack?node-id=82-8339
+  access_mode: AUTO
+  token_env_var: FIGMA_ACCESS_TOKEN
+  export_files:
+  - figma/2026-12-25_11-44.png
+  - figma/2026-12-25_11-44_1.png
+  - figma/2026-12-25_11-44_2.png
+  - figma/2026-12-25_11-45.png
+  - figma/2026-12-25_11-45_1.png
+  - figma/2026-12-25_11-45_2.png
+  - figma/2026-12-25_11-45_3.png
+  - figma/2026-12-25_11-45_4.png
+  - figma/2026-12-25_11-45_5.png
+  - figma/2026-12-25_11-46.png
+  - figma/2026-12-25_11-46_1.png
+  - figma/2026-12-25_11-46_2.png
+created_at: '2026-12-25T04:40:19.397632+00:00'
+updated_at: '2026-12-25T04:47:17.294762+00:00'

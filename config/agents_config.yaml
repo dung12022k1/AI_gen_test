@@ -1,0 +1,109 @@
+workflow:
+  evidence_fuzzy_threshold: 80.0
+  max_revision_loops: 2
+  max_api_repair_attempts: 2
+
+llm_defaults:
+  max_retries: 4
+  initial_backoff_sec: 2.0
+  backoff_multiplier: 2.0
+  temperature: 0.1
+  timeout_sec: 90
+
+agents:
+  agent_01:
+    name: "Agent 01 - Requirement Analyst"
+    role: "Maker A"
+    mode: "API_AUTO"
+    api_model: "gemini/gemini-2.5-flash"
+    ollama_model: "ollama/qwen2.5:14b"
+    web_target: "Gemini Web Pro"
+    web_options:
+      - "Gemini Web Pro"
+      - "Claude Free (claude.ai)"
+      - "ChatGPT Free (chatgpt.com)"
+      - "Muse AI Web"
+    passes:
+      single:
+        prompt_file: "prompts/agent_01_req_analyst.md"
+        ui_label: "Bước 2 - Requirement Analysis"
+
+  agent_03:
+    name: "Agent 03 - Requirement Reviewer"
+    role: "Checker A"
+    mode: "API_AUTO"
+    api_model: "gemini/gemini-2.5-flash"
+    ollama_model: "ollama/qwen2.5:14b"
+    web_target: "Claude Free (claude.ai)"
+    web_options:
+      - "Claude Free (claude.ai)"
+      - "Gemini Web Pro"
+      - "ChatGPT Free (chatgpt.com)"
+      - "Muse AI Web"
+    passes:
+      blind_pass:
+        prompt_file: "prompts/agent_03_req_reviewer_blind.md"
+        ui_label: "Bước 3A - Blind Review"
+      audit_pass:
+        prompt_file: "prompts/agent_03_req_reviewer_audit.md"
+        ui_label: "Bước 3B - Audit Review"
+
+  agent_02:
+    name: "Agent 02 - Test Case Generator"
+    role: "Maker B"
+    mode: "API_AUTO"
+    api_model: "gemini/gemini-2.5-flash"
+    ollama_model: "ollama/qwen2.5:14b"
+    web_target: "Gemini Web Pro"
+    web_options:
+      - "Gemini Web Pro"
+      - "Muse AI Web"
+      - "Claude Free (claude.ai)"
+      - "ChatGPT Free (chatgpt.com)"
+    passes:
+      single:
+        prompt_file: "prompts/agent_02_tc_generator.md"
+        ui_label: "Bước 5 - Test Case Generation"
+      delta_revision:
+        prompt_file: "prompts/agent_02_tc_generator.md"
+        ui_label: "Bước 8 - Delta Revision"
+
+  agent_04:
+    name: "Agent 04 - Test Case Reviewer"
+    role: "Checker B"
+    mode: "API_AUTO"
+    api_model: "gemini/gemini-2.5-flash"
+    ollama_model: "ollama/qwen2.5:14b"
+    web_target: "ChatGPT Free (chatgpt.com)"
+    web_options:
+      - "ChatGPT Free (chatgpt.com)"
+      - "Muse AI Web"
+      - "Claude Free (claude.ai)"
+      - "Gemini Web Pro"
+    passes:
+      blind_pass:
+        prompt_file: "prompts/agent_04_tc_reviewer_blind.md"
+        ui_label: "Bước 6A - Blind Review"
+      audit_pass:
+        prompt_file: "prompts/agent_04_tc_reviewer_audit.md"
+        ui_label: "Bước 6B - Audit Review"
+      delta_audit:
+        prompt_file: "prompts/agent_04_tc_reviewer_audit.md"
+        ui_label: "Bước 9 - Delta Re-review"
+
+  agent_05:
+    name: "Agent 05 - Mobile Automation Assessor"
+    role: "Automation Architect"
+    mode: "API_AUTO"
+    api_model: "gemini/gemini-2.5-flash"
+    ollama_model: "ollama/qwen2.5:14b"
+    web_target: "Claude Free (claude.ai)"
+    web_options:
+      - "Claude Free (claude.ai)"
+      - "ChatGPT Free (chatgpt.com)"
+      - "Gemini Web Pro"
+      - "Muse AI Web"
+    passes:
+      single:
+        prompt_file: "prompts/agent05_mobile_auto_assessor.md"
+        ui_label: "Bước 9.5 - Mobile Automation Feasibility"
